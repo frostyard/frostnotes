@@ -5,5 +5,7 @@
 // 390 × 844.
 // It also records plan 0007's Phase 4 (make porter-evidence): an MCP
 // client with tokens of Porter's scope, through lodge's listener and its
-// agent socket.
+// agent socket. And it records plan 0010's Phase 2
+// (TestIQueryNotesThroughLodge): query_notes through lodge's /mcp/notes
+// with a read-only token pinned to 1 vault.
 package webevidence
