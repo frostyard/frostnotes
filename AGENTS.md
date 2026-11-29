@@ -134,7 +134,8 @@ file a step names before writing its frostnotes counterpart.
   evidence; `internal/webevidence`: M4's, Firefox ESR through
   geckodriver in lodge's development build (`make m4-evidence`,
   `scripts/lodge-e2e.sh`), and plan 0007's Porter run through lodge's
-  listener and agent socket (`make porter-evidence`).
+  listener and agent socket (`make porter-evidence`), and plan 0010's
+  `query_notes` run through lodge's `/mcp/notes` (`TestIQueryNotesThroughLodge`).
 - `internal/flatpakapp`: what the Flatpak keeps beside notesd (its config
   and state directories, the end of `notesd.log`, the background setting
   and the Background portal's answer); `notesctl status` and `notesctl

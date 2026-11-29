@@ -16,12 +16,13 @@ Work is split per
 [ADR-0010](../adr/0010-claude-plans-and-codex-runs-task-cards.md): the
 planner owns the compiler and its contract. No cards.
 
-Status (2026-11-26):
+Status (2026-11-28):
 - ADR-0037 was accepted on 2026-11-16.
 - Phase 1 is done: frostnotes#245 merged on 2026-11-16.
-- Phase 2 is built: [#247](https://github.com/frostyard/frostnotes/pull/247)
-  merged on 2026-11-17 with MCP handler and Lodge socket tests. A run
-  through Lodge's `/mcp/notes` route is not recorded here.
+- Phase 2 is done: [#247](https://github.com/frostyard/frostnotes/pull/247)
+  merged on 2026-11-17 with MCP handler and Lodge socket tests, and the
+  run through Lodge's `/mcp/notes` was recorded on 2026-11-28
+  ([Phase 2's record](#phase-2s-record)).
 - Phases 3 and 4 are open; no React rendering or dashboard acceptance
   evidence is recorded.
 
@@ -56,6 +57,52 @@ Status (2026-11-26):
   The kanban and `groupOrder` views each return a tool error naming the
   view and the notice, with no `files` payload (check 7). The run must
   use Lodge's route, not call notesd's socket directly.
+
+### Phase 2's record
+
+`TestIQueryNotesThroughLodge` in `internal/webevidence` is the run. It
+was run on 2026-11-28 in the nsl machine `frostnotes`, against lodge's
+development build at `e76a17c57766bad3797b8d78708591d88c5e7777`
+(`LODGE_E2E_REF`) and notes at `8c0b986` with the test added. To run it
+again:
+
+```
+make lodge-app lodge-e2e
+nsl run -m frostnotes sh -lc 'M4_EVIDENCE_DIR=$PWD/build/m4-evidence \
+  LODGE_E2E=$PWD/build/lodge-e2e NOTES_WEB=$PWD/build/lodge/apps/notes \
+  go test -tags integration -count=1 -timeout 20m -v \
+  -run "^TestIQueryNotes" ./internal/webevidence'
+```
+
+`make m4-evidence` runs it too (`-run "^TestI"`). What the run showed
+(`PASS`):
+
+- The generated vault 1 holds 3 notes tagged `orchard` (2 with `status:
+  open`) and `Bases/Orchard.base`. Vault 2 holds `Orchard/Sorb.md`, also
+  tagged `orchard` with `status: open`; `note.query` on vault 2 matched it
+  before the MCP calls.
+- `lodgectl` issued `orchard-reader` with the scope `vault=1`. The MCP
+  client used lodge's listener at `/mcp/notes`, never notesd's socket.
+  `tools/list` gave exactly the 6 read tools.
+- `filters` (the tag and `status == "open"`, sorted by `priority`
+  descending, with `properties` `status` and `priority`): `Orchard/Pear.md`
+  (priority 3) and `Orchard/Quince.md` (priority 2), total 2. With
+  `limit` 1: `Orchard/Pear.md`, total 2. `path` with the view `Open`: the
+  same 2 rows, properties and total. `filters` on the tag alone: 3 rows,
+  total 3, each `properties` `{}`. Each row's `url` is `/notes/1/<path>`,
+  `notice` is the read tools' sentence, no row has `writable`, and no
+  result holds a note's body or `Sorb`.
+- The view `Board`: a tool error, `view "Board": views[1]: view type
+  kanban is outside the subset`. The view `Grouped`: a tool error,
+  `view "Grouped": views[2]: groupOrder is outside the subset`. Neither
+  has structured content or `files`.
+- Revert checks, each a local change that was not kept: with no notice
+  error in `query_notes`, both views returned no tool error but `files`
+  `[]` and `total` 0, and the test failed; with the session's vault moved
+  to vault 2, the `filters` rows were vault 2's `Orchard/Sorb.md`, and the
+  test failed; with the write tools
+  offered under the read scope, `tools/list` named `create_note` and
+  `edit_note` and the test failed.
 
 ## Phase 3 — Base views in Lodge's React app
 
@@ -104,7 +151,7 @@ Status (2026-11-26):
 | 4. Fuzz: no base text in SQL text | 1 | built |
 | 5. Refusals, ignored keys, unshown columns, notices | 1 | built |
 | 6. Benchmark | 1 | built; budget below |
-| 7. `query_notes` under a read scope, notices as tool errors | 2 | built: handler and Lodge socket tests in `internal/mcpserver`; Lodge `/mcp/notes` run not recorded |
+| 7. `query_notes` under a read scope, notices as tool errors | 2 | done: handler and Lodge socket tests in `internal/mcpserver`, and the run through Lodge's `/mcp/notes` on 2026-11-28 ([Phase 2's record](#phase-2s-record)) |
 | 8. Rendering through the sanitizer | 3 | open |
 | 9. No rewrite of a `.base` file | 3 | open (Phase 1 only reads) |
 | 10. Operators on missing, unconvertible and attachment values | 1 | built |

@@ -35,11 +35,17 @@ const (
 	porterMayWrite = "this token may write under Porter/ except Porter/Routines/, and append to today's daily note"
 )
 
-// issue is lodgectl's token issue: the token alone on stdout, trimmed. The
-// token is a secret: it is never logged.
+// issue is issueScope with Porter's scope.
 func (w *world) issue(t *testing.T, name string, extra ...string) string {
 	t.Helper()
-	args := append([]string{"token", "issue", name, "--app", "notes", "--scope", porterScope}, extra...)
+	return w.issueScope(t, name, porterScope, extra...)
+}
+
+// issueScope is lodgectl's token issue with scope: the token alone on
+// stdout, trimmed. The token is a secret: it is never logged.
+func (w *world) issueScope(t *testing.T, name, scope string, extra ...string) string {
+	t.Helper()
+	args := append([]string{"token", "issue", name, "--app", "notes", "--scope", scope}, extra...)
 	cmd := exec.Command(w.lodgectl, args...)
 	cmd.Env = append(os.Environ(), "LODGE_ROOT="+w.root)
 	var stdout, stderr bytes.Buffer
