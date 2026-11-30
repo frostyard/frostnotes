@@ -3,7 +3,7 @@
 import { ChevronRight, Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { SearchHit } from "../../rpc/gen/api";
-import { type PaneClick, paneClick, paneEmpty, paneRow } from "../panes/common";
+import { type PaneClick, paneClick, paneEmpty, paneRow, togglePaneKey } from "../panes/common";
 
 export interface SearchPaneProps {
   query: string;
@@ -30,12 +30,7 @@ export function SearchPane({ query, onQuery, results, error, focusRequest, onOpe
   }, [focusRequest]);
 
   function toggle(path: string) {
-    setFolded((previous) => {
-      const next = new Set(previous);
-      if (next.has(path)) next.delete(path);
-      else next.add(path);
-      return next;
-    });
+    setFolded((previous) => togglePaneKey(previous, path));
   }
 
   return (

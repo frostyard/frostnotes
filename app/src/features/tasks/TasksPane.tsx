@@ -2,7 +2,7 @@
 import { ChevronRight } from "lucide-react";
 import { useState } from "react";
 
-import { type PaneClick, paneClick, paneEmpty } from "../panes/common";
+import { type PaneClick, paneClick, paneEmpty, togglePaneKey } from "../panes/common";
 
 export interface TaskGroup {
   path: string;
@@ -20,12 +20,7 @@ export function TasksPane({ groups, onOpen }: TasksPaneProps) {
   const [folded, setFolded] = useState<ReadonlySet<string>>(() => new Set());
 
   function toggle(path: string) {
-    setFolded((previous) => {
-      const next = new Set(previous);
-      if (next.has(path)) next.delete(path);
-      else next.add(path);
-      return next;
-    });
+    setFolded((previous) => togglePaneKey(previous, path));
   }
 
   if (groups === null) return null;

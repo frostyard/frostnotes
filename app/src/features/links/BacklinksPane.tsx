@@ -3,7 +3,7 @@
 import { ChevronRight } from "lucide-react";
 import { Fragment, useState } from "react";
 import type { SnippetPart } from "../../rpc/gen/api";
-import { type PaneClick, paneClick, paneEmpty } from "../panes/common";
+import { type PaneClick, paneClick, paneEmpty, togglePaneKey } from "../panes/common";
 
 /** Mention is a place a note mentions the active one: its line (null for an unlinked mention) and text. */
 export interface Mention {
@@ -34,12 +34,7 @@ export function BacklinksPane({ linked, unlinked, onOpen }: BacklinksPaneProps) 
   const [folded, setFolded] = useState<ReadonlySet<string>>(() => new Set());
 
   function toggleGroup(path: string) {
-    setFolded((previous) => {
-      const next = new Set(previous);
-      if (next.has(path)) next.delete(path);
-      else next.add(path);
-      return next;
-    });
+    setFolded((previous) => togglePaneKey(previous, path));
   }
 
   if (linked === null) return <p className={paneEmpty}>No note is open.</p>;
