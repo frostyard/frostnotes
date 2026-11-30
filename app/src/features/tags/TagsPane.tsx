@@ -5,7 +5,7 @@ import { IconButton } from "@frostyard/lodge-ui/react";
 import { ArrowUpNarrowWide, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import type { TagNode } from "../../lib/tagTree";
-import { paneEmpty, paneRow, paneToolbar } from "../panes/common";
+import { paneEmpty, paneRow, paneToolbar, togglePaneKey } from "../panes/common";
 
 export interface TagsPaneProps {
   /** The tree; null while it loads. */
@@ -21,12 +21,7 @@ export function TagsPane({ tags, onSortMenu, onChoose }: TagsPaneProps) {
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set());
   function toggle(tag: string): void {
     const key = tag.toLowerCase();
-    setExpanded((previous) => {
-      const next = new Set(previous);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
-      return next;
-    });
+    setExpanded((previous) => togglePaneKey(previous, key));
   }
   return (
     <>

@@ -1,6 +1,6 @@
 // What the sidebar panes share (docs/specs/ui.md, Sidebars and panes): how
-// a click on a row says where to open it, the panes' sort orders by
-// count, and their rows' and toolbars' looks.
+// a click on a row says where to open it, folding and expansion, the panes'
+// sort orders by count, and their rows' and toolbars' looks.
 
 /** PaneClick is a click on a pane's row: Ctrl opens in a new tab, Ctrl+Alt to the right, a middle click in a new tab. */
 export interface PaneClick {
@@ -26,3 +26,11 @@ export const paneToolbar = "flex h-8 shrink-0 items-center justify-center gap-1"
 
 /** paneEmpty is the look of a pane's text when it has nothing to list. */
 export const paneEmpty = "px-4 py-3 text-[13px] leading-[18px] text-secondary";
+
+/** togglePaneKey returns a new set with the key's membership flipped. */
+export function togglePaneKey(previous: ReadonlySet<string>, key: string): ReadonlySet<string> {
+  const next = new Set(previous);
+  if (next.has(key)) next.delete(key);
+  else next.add(key);
+  return next;
+}
