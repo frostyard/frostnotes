@@ -1,6 +1,6 @@
 // What a tab shows under its view header. An empty tab's links run
-// commands; a note is its editor or its reading view; a file shows by its
-// hash; history and merge tabs are their views.
+// commands; a note is its editor or its reading view; a base shows its
+// query view, other files show by hash; history and merge tabs are their views.
 
 import { useCommands } from "../commands/registry";
 import { useFiles } from "../data/files";
@@ -17,6 +17,7 @@ import { useLodge } from "../lodge/lodge";
 import { ReadingView } from "../reading/ReadingView";
 import { type MergeSide, tabTitle, type ViewState } from "../workspace/model";
 import type { OpenWhere } from "../workspace/ops";
+import { BaseView } from "./BaseView";
 import { HistoryView } from "./HistoryView";
 import { useNarrow } from "./narrow";
 import { renameNote } from "./panes/files";
@@ -91,6 +92,16 @@ export function ViewContent(props: ViewContentProps) {
     );
   }
   if (vaultId !== null) {
+    if (view.type === "file" && fileType(view.path) === "base" && exists) {
+      return (
+        <BaseView
+          key={`${vaultId}:${props.tabId}:${view.path}`}
+          vaultId={vaultId}
+          path={view.path}
+          onOpen={props.onOpen}
+        />
+      );
+    }
     switch (view.type) {
       case "note":
         return (

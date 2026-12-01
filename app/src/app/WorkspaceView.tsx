@@ -30,7 +30,7 @@ import {
   setView,
 } from "../workspace/ops";
 import { useWorkspace } from "../workspace/store";
-import { mergeDone, previewCommand } from "./commands";
+import { mergeDone, previewCommand, viewOf } from "./commands";
 import { openMoreOptions, openTabList, openTabMenu, revealInFiles } from "./menus";
 import { ViewBoundary } from "./ViewBoundary";
 import { ViewContent } from "./ViewContent";
@@ -315,9 +315,7 @@ function GroupView(props: NodeProps & { group: TabGroup; narrow?: Narrow }) {
             view={view}
             exists={path === undefined || files.has(path)}
             active={focused}
-            onOpen={(p, where) =>
-              update((w) => open(activate(w, tab.id), { type: "note", path: p, mode: "edit" }, where))
-            }
+            onOpen={(p, where) => update((w) => open(activate(w, tab.id), viewOf(p), where))}
             onFollow={(c) => void previewCommand(client, c, tab.id)}
             onCompare={(notice) => {
               if (path === undefined || (notice.kind !== "conflict" && notice.kind !== "refused")) return;

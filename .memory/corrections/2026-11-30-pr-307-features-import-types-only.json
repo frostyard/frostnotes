@@ -1,0 +1,7 @@
+{
+  "date": "2026-11-30",
+  "scope": "app/src/features",
+  "correction": "Presentational components in app/src/features import only types from data/, rpc/, workspace/ and editor/; a base view's row link passes its click modifiers up, and the container maps them to a place with workspace/ops' whereFor.",
+  "evidence": "frostnotes#307: cross-review blocked a value import of whereFor from workspace/ops in features/bases/BaseResult.tsx, which broke the layering rule of docs/design/app.md (Source layout); no check enforced the rule.",
+  "promoted_to": "app/src/features/layering.test.ts"
+}

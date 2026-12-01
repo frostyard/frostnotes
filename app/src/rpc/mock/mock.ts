@@ -3,8 +3,8 @@
 // app calls with notesd's semantics (docs/specs/rpc-protocol.md,
 // docs/specs/rpc-api.md): rpc.hello first; events only after
 // events.subscribe, durable ones kept and replayed after sinceSeq; the
-// vault domain; the note domain over each vault's MockVault (vault.ts);
-// and a sync domain: pairing with one code, joining, leaving and the synced
+// vault domain; the note domain over each vault's MockVault (vault.ts),
+// with scripted query results; and a sync domain: pairing with one code, joining, leaving and the synced
 // vaults' states. As caller session
 // (MockOptions.caller) it refuses what notesd refuses a browser inside
 // lodge, and names a session's writes as notesd does.
@@ -19,10 +19,12 @@ import {
   type HubStatus,
   METHOD_CALLERS,
   type Method,
+  type NoteQueryParams,
   type Pairing,
   type PairResult,
   type PendingPairing,
   PROTOCOL,
+  type QueryResult,
   type SyncHub,
   type SyncState,
   type SyncStatus,
@@ -46,6 +48,8 @@ export interface MockOptions {
   now?: () => Date;
   /** Each vault's files by vault ID: a path and its content, or a folder as "path/". */
   files?: Record<number, Record<string, string | Uint8Array>>;
+  /** note.query's answer: the mock evaluates no bases. Without it, note.query answers invalidParams. */
+  query?: (params: NoteQueryParams) => QueryResult;
   /** Folders on the mock's disk besides the vaults and their parents, for vault.add's create. */
   folders?: string[];
   /** The connection's caller kind: local (the default), or session for the web app inside lodge. */
@@ -430,6 +434,12 @@ export class MockTransport implements Transport {
         return v.read(path);
       case "note.list":
         return v.list(p as { folder?: string; tag?: string; property?: string; value?: string });
+      case "note.query":
+        if (typeof p.path === "string" && v.text(path) === undefined) {
+          throw new RPCError(ErrorCode.notFound, `${path}: not found`);
+        }
+        if (this.opts.query) return structuredClone(this.opts.query(p as unknown as NoteQueryParams));
+        throw new RPCError(ErrorCode.invalidParams, "the mock evaluates no bases");
       case "note.search":
         return v.search(String(p.query ?? ""), typeof p.limit === "number" ? p.limit : 20);
       case "note.links":
