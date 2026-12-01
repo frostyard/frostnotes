@@ -15,7 +15,9 @@ logout and a login, and an existing install keeping its vaults and pairing
 after the update). Phase 3 is built on #296 (2026-11-26): both clients,
 their packages, targets, CI jobs and docs are gone, and `go.mod` names no
 MyGo, frostui or NSGo module; its `make ci` passed (exit 0, recorded on
-#296). Phase 4 has not started.
+#296). Phase 4's release, v0.9.0, was published on 2026-11-26 with the
+.deb and the attested Flatpak image; Phase 2's desktop checks are still
+the owner's and not run.
 
 ## How the plan changed
 
@@ -96,6 +98,14 @@ implements [design/app.md, The Flatpak](../design/app.md#the-flatpak).
 
 - **Done when:** the owner releases the version (`make bump`), and the
   Flatpak and the `.deb` of that tag are published.
+- **Evidence:** [v0.9.0](https://github.com/frostyard/frostnotes/releases/tag/v0.9.0)
+  (2026-11-26) contains Phases 1 to 3. Its release holds
+  `frostyard-notesd_0.9.0_amd64.deb`, and the tag's Flatpak is the OCI
+  image `v0.9.0` on GHCR, digest
+  [`sha256:a296e87b…`](https://github.com/frostyard/frostnotes/pkgs/container/frostnotes),
+  attested and listed by the
+  [Frostyard remote](https://github.com/frostyard/flatpak-index). This does
+  not record Phase 2's clean-install checks, which are the owner's.
 
 ## Later / ideas
 
