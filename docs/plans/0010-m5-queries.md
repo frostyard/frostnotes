@@ -16,15 +16,18 @@ Work is split per
 [ADR-0010](../adr/0010-claude-plans-and-codex-runs-task-cards.md): the
 planner owns the compiler and its contract. No cards.
 
-Status (2026-11-28):
+Status (2026-11-30):
 - ADR-0037 was accepted on 2026-11-16.
 - Phase 1 is done: frostnotes#245 merged on 2026-11-16.
 - Phase 2 is done: [#247](https://github.com/frostyard/frostnotes/pull/247)
   merged on 2026-11-17 with MCP handler and Lodge socket tests, and the
   run through Lodge's `/mcp/notes` was recorded on 2026-11-28
   ([Phase 2's record](#phase-2s-record)).
-- Phases 3 and 4 are open; no React rendering or dashboard acceptance
-  evidence is recorded.
+- Phase 3 is open. Its step 1, a `.base` file's view in the React app,
+  is built with Vitest tests over the mock
+  ([Phase 3's record](#phase-3s-record)); no browser run through Lodge
+  is recorded.
+- Phase 4 is open; no dashboard acceptance evidence is recorded.
 
 ## Phase 1 — `note.query` and `notesctl query` (1 PR)
 
@@ -123,6 +126,45 @@ nsl run -m frostnotes sh -lc 'M4_EVIDENCE_DIR=$PWD/build/m4-evidence \
      (check 8). The `.base` file's bytes are unchanged after opening,
      rendering and refreshing its views (check 9).
 
+### Phase 3's record
+
+Step 1 (2026-11-30): opening a `.base` file shows its view
+([design/app.md — Base views](../design/app.md#base-views)). `BaseView`
+calls `note.query` by path, first for the default view, then for the view
+the switcher picks; `features/bases/` draws a table or cards, groups, the
+count and the unshown columns, and a view outside the subset shows its
+notice. Rows link to their files.
+
+The tests run in Vitest over `MockTransport`, whose new `query` option
+scripts `note.query`'s answer; the mock evaluates no base:
+
+- `features/bases/BaseResult.test.tsx`: a table and a cards result keep the
+  result's row order (a fixture not in alphabetical order); a notice
+  result shows `This view cannot be shown: …` and no table, list or
+  `0 results`; groups, the count, unshown columns, and the links.
+  HTML-like titles, values, display names, group values and notices show
+  as text: no `img`, `script` or other element is made, and the script
+  does not run (check 8, in part).
+- `app/bases.test.tsx`: from the Files pane through the App, the default
+  view's rows in order, the switcher's 3 views, cards, the notice, a
+  row's link, and a repeated view name. After opening and switching
+  through every view, the mock saw no write method, every `note.query`
+  named the file's `path` and no `source`, and the mock's bytes of the
+  `.base` file equal the fixture (check 9, in part).
+- Revert checks, each a local change that was not kept: with a table
+  cell drawn by `dangerouslySetInnerHTML`, the HTML test and the table
+  test failed; with a `note.mkdir` call in `BaseView`, the write test
+  failed. The coder reported a break for each of the other tests, and
+  each failed.
+
+Not in step 1: the browser run through a scratch Lodge against a
+generated fixture, embeds (`![[File.base]]`, `![[File.base#View]]`), `base`
+code blocks, live preview, a refresh on `note.*` events, and a cards
+view's image. Check 8 is in part because values never pass through the
+reading view's sanitizer: they are React text, which makes no element.
+Check 9 is in part because a refresh does not exist yet and the run
+through notesd is not recorded.
+
 ## Phase 4 — The user's dashboards in Lodge
 
 - Inventory the user's Dataview dashboards and map each to a `.base`
@@ -152,8 +194,8 @@ nsl run -m frostnotes sh -lc 'M4_EVIDENCE_DIR=$PWD/build/m4-evidence \
 | 5. Refusals, ignored keys, unshown columns, notices | 1 | built |
 | 6. Benchmark | 1 | built; budget below |
 | 7. `query_notes` under a read scope, notices as tool errors | 2 | done: handler and Lodge socket tests in `internal/mcpserver`, and the run through Lodge's `/mcp/notes` on 2026-11-28 ([Phase 2's record](#phase-2s-record)) |
-| 8. Rendering through the sanitizer | 3 | open |
-| 9. No rewrite of a `.base` file | 3 | open (Phase 1 only reads) |
+| 8. Rendering through the sanitizer | 3 | in part: a `.base` file's view renders values as React text, never HTML (step 1, [Phase 3's record](#phase-3s-record)); embeds and the browser run are open |
+| 9. No rewrite of a `.base` file | 3 | in part: opening and switching a `.base` file's views sends no write method and keeps its bytes, over the mock (step 1); a refresh and the run through notesd are open |
 | 10. Operators on missing, unconvertible and attachment values | 1 | built |
 
 Benchmark budget (check 6): `BenchmarkQuery` in `internal/query` runs a

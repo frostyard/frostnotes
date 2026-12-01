@@ -5,9 +5,10 @@ evaluates, the method `note.query` that evaluates it, and `notesctl query`.
 `internal/query` parses a base and compiles it to SQL over the index;
 `store.DB` runs the SQL; the engine serves `note.query` to every caller
 kind of the `note` domain. The MCP tool `query_notes`
-([specs/mcp.md](mcp.md#queries)) is a client of this contract; the app's
-base views and the web app's are later steps of
-[roadmap M5](../plans/0002-roadmap.md). Rationale:
+([specs/mcp.md](mcp.md#queries)) is a client of this contract, and so is the
+web app's view of a `.base` file
+([design/app.md — Base views](../design/app.md#base-views)); embedded
+bases are a later step of [roadmap M5](../plans/0002-roadmap.md). Rationale:
 [ADR-0037](../adr/0037-queries-are-obsidian-bases-compiled-to-sql.md); where
 it fits: [design/vault.md](../design/vault.md#queries). Built in
 [plan 0010](../plans/0010-m5-queries.md).
@@ -356,5 +357,6 @@ outside the subset.
 - Context: [design/vault.md — Queries](../design/vault.md#queries),
   [specs/mcp.md — Queries](mcp.md#queries) (`query_notes`),
   [specs/rpc-api.md](rpc-api.md) (`note.query`, generated),
+  [design/app.md — Base views](../design/app.md#base-views) (the web app),
   [specs/markdown.md — link resolution](markdown.md#link-resolution)
 - Plan: [plan 0010](../plans/0010-m5-queries.md)

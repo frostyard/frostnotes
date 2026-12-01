@@ -19,7 +19,9 @@ shared look comes from lodge's UI package),
 (the web app inside lodge),
 [ADR-0031](../adr/0031-the-desktop-app-ships-as-a-flatpak-with-its-own-notesd.md)
 (the Flatpak) and [ADR-0032](../adr/0032-an-update-replaces-the-running-notesd.md)
-(an update replaces the running notesd).
+(an update replaces the running notesd), and
+[ADR-0037](../adr/0037-queries-are-obsidian-bases-compiled-to-sql.md)
+([base views](#base-views)).
 Contracts: [specs/ui.md](../specs/ui.md), [specs/render.md](../specs/render.md) (the reading view's HTML), [specs/rpc-protocol.md](../specs/rpc-protocol.md),
 [specs/rpc-api.md](../specs/rpc-api.md), [specs/markdown.md](../specs/markdown.md)
 (the syntax both parsers read).
@@ -83,7 +85,7 @@ dev gateway ([In a browser](#in-a-browser)).
 | `reading/` | the reading view: notesd's HTML, DOMPurify, links, embeds, math | planner |
 | `commands/` | the command registry and the window's key listener | planner |
 | `app/` | `App`, the layout and splitters, containers that connect features to data | planner |
-| `features/<area>/` | presentational components and their tests: `chrome`, `workspace`, `explorer`, `search`, `links`, `outline`, `properties`, `tags`, `switcher`, `palette`, `status`, `settings`, `history`, `menu`, `notice`, and `mobile` (a narrow window's view header, drawers, bottom bar, tab switcher and editing toolbar) | cards |
+| `features/<area>/` | presentational components and their tests: `chrome`, `workspace`, `explorer`, `search`, `links`, `outline`, `properties`, `tags`, `switcher`, `palette`, `status`, `settings`, `history`, `menu`, `notice`, `bases` (a base's view and its view switcher, [Base views](#base-views)), and `mobile` (a narrow window's view header, drawers, bottom bar, tab switcher and editing toolbar) | cards |
 | `lib/` | pure helpers: the keymap, fuzzy matching, the file tree, the outline, formatting | cards |
 | `styles/` | `tokens.css` (Frostnotes' own two tokens), `app.css` (Tailwind entry, imports the shared look), `editor.css` (the editor's and the reading view's styles) | planner |
 | `testing/` | Testing Library setup and render helpers | planner |
@@ -442,6 +444,45 @@ shows the HTML as text, never unsanitized. Clicks on links and tags
 become commands; a checkbox toggles its line in the document, as live
 preview does. The CSP forbids inline script
 ([ADR-0007](../adr/0007-edit-in-codemirror-6-with-live-preview.md)).
+
+## Base views
+
+A `.base` file opens as a `file` tab, and its view is the base's
+([ADR-0037](../adr/0037-queries-are-obsidian-bases-compiled-to-sql.md);
+the contract is [specs/bases.md](../specs/bases.md#notequery)). The
+container `app/BaseView.tsx` calls `note.query` with the vault and the
+file's path, first with no `view` (the base's first view), then with the
+name the view switcher picks. notesd evaluates the view; the app only
+draws the result (`features/bases/`). It calls no other method: it never
+reads or writes the `.base` file, whose bytes stay as they are (check 9
+of ADR-0037). The user edits a base as text outside the app.
+
+- **The view switcher** lists the result's `views` in order, those
+  outside the subset too, with their type. A name that repeats picks the
+  first view with that name, as notesd does.
+- **A table** has a header of display names and a row per result row, in
+  the result's order. A cell of `file.name`, `file.basename`,
+  `file.path` or `file.file` links to its file; a view with none of these
+  columns gets a first column, File, with the title as the link. A click
+  opens the file as the Files pane does (a note in the default view), and
+  Ctrl, Ctrl+Alt and a middle click open it as a link does.
+- **Cards** show each row's title as its link and a line per column. A
+  cards view's `image` is not drawn yet.
+- **Groups** (`groupBy`) put a heading with the value, or "No value",
+  before each group's rows. Under the view: the count ("3 of 40
+  results" when the limit cut it) and the columns notesd cannot show
+  (`unshown`).
+- **A view outside the subset** shows its `notice`, never an empty
+  result; an error (`invalidParams`, `notFound`) shows its message.
+- **Values are text.** A value is formatted to a string (a list joins
+  with ", ", an object is its JSON) and given to React as a text child:
+  no markdown, no HTML and no sanitizer, so an HTML-like value shows its
+  characters and runs nothing (check 8 of ADR-0037).
+
+Built in [plan 0010, Phase 3](../plans/0010-m5-queries.md#phase-3--base-views-in-lodges-react-app),
+step 1. Still to come there: embeds (`![[File.base]]`,
+`![[File.base#View]]`), `base` code blocks, a refresh on `note.*`
+events, and a cards view's image.
 
 ## Attachments
 
@@ -1100,7 +1141,7 @@ only the native app called: changes within protocol 1 are additive only.
 
 - Rationale: [ADR-0031](../adr/0031-the-desktop-app-ships-as-a-flatpak-with-its-own-notesd.md) (the Flatpak), [ADR-0032](../adr/0032-an-update-replaces-the-running-notesd.md) (updates), [ADR-0033](../adr/0033-a-setting-keeps-notesd-running-without-a-window.md) (background activity), [ADR-0036](../adr/0036-notesd-and-the-app-record-problems-in-the-journal.md) (problem records), [ADR-0004](../adr/0004-a-notes-daemon-with-thin-clients.md), [ADR-0007](../adr/0007-edit-in-codemirror-6-with-live-preview.md), [ADR-0011](../adr/0011-look-like-frostmails-sibling-with-obsidians-layout.md), [ADR-0021](../adr/0021-keep-the-workspace-and-app-preferences-on-each-device.md), [ADR-0022](../adr/0022-the-editor-saves-as-you-type-and-applies-merges-as-remote-changes.md), [ADR-0023](../adr/0023-the-app-shows-files-by-their-hash-and-uploads-them-through-notesd.md), [ADR-0024](../adr/0024-the-app-opens-and-creates-vaults-and-a-window-switches-between-them.md), [ADR-0025](../adr/0025-patch-what-costs-the-editor-its-frames.md); for the web app, [ADR-0026](../adr/0026-notesd-runs-as-a-lodge-app.md), [ADR-0027](../adr/0027-a-narrow-window-takes-obsidians-phone-layout.md), [ADR-0029](../adr/0029-inside-lodge-a-rooted-link-no-file-answers-opens-through-lodge.md) and lodge's [ADR-0007](https://github.com/frostyard/lodge/blob/main/docs/adr/0007-lodge-serves-every-apps-web-build-from-disk.md) to [ADR-0009](https://github.com/frostyard/lodge/blob/main/docs/adr/0009-apps-switch-in-frames-that-stay-loaded.md); frostmail's `docs/design/app.md`, which this copies
 - Related: [overview.md](overview.md), [vault.md](vault.md) (writes, settings), [sync.md](sync.md) (conflicts), [hub.md](hub.md) (the hub behind lodge, its devices)
-- Contracts: [specs/ui.md](../specs/ui.md), [specs/render.md](../specs/render.md), [specs/rpc-api.md](../specs/rpc-api.md), [specs/markdown.md](../specs/markdown.md), [specs/lodge-app.md](../specs/lodge-app.md) (what notesd serves to lodge), lodge's [lodge-client](https://github.com/frostyard/lodge/blob/main/docs/specs/lodge-client.md)
+- Contracts: [specs/ui.md](../specs/ui.md), [specs/render.md](../specs/render.md), [specs/rpc-api.md](../specs/rpc-api.md), [specs/markdown.md](../specs/markdown.md), [specs/bases.md](../specs/bases.md) (base views), [specs/lodge-app.md](../specs/lodge-app.md) (what notesd serves to lodge), lodge's [lodge-client](https://github.com/frostyard/lodge/blob/main/docs/specs/lodge-client.md)
 - Built in: [M0 app shell](../plans/0001-m0-foundations.md#phase-4--app-shell); [plan 0005 — M3](../plans/0005-m3-desktop-app.md); [plan 0006 — M4](../plans/0006-m4-notes-inside-lodge.md); Flatpak publication and host-to-Flatpak migration in [plan 0008 — M6](../plans/0008-m6-the-standalone-desktop-app.md) ([roadmap](../plans/0002-roadmap.md))
-- Planned checks and views: [plan 0008's headless replacements for the desktop gates](../plans/0008-m6-the-standalone-desktop-app.md#disposition-of-the-desktop-gates) and [plan 0010, Phase 3](../plans/0010-m5-queries.md#phase-3--base-views-in-lodges-react-app) for React Bases views
+- Planned checks and views: [plan 0008's headless replacements for the desktop gates](../plans/0008-m6-the-standalone-desktop-app.md#disposition-of-the-desktop-gates) and [plan 0010, Phase 3](../plans/0010-m5-queries.md#phase-3--base-views-in-lodges-react-app) for React Bases views ([Base views](#base-views): step 1 built)
 - No desktop window: [ADR-0050](../adr/0050-frostnotes-has-no-desktop-window.md) and [plan 0011](../plans/0011-nsgo-only-client.md); the removed clients: [ADR-0038](../adr/0038-draw-the-desktop-app-natively-with-mygo-and-frostui.md), [ADR-0042](../adr/0042-the-desktop-app-takes-frostuis-frostyard-look.md), [ADR-0047](../adr/0047-use-the-shared-nsgo-editor-on-linux-and-lodge.md), [plan 0009](../plans/0009-mygo-desktop.md) ([above](#the-desktop-clients-removed))
