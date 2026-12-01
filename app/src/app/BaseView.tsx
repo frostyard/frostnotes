@@ -5,7 +5,7 @@ import { useClient } from "../data/session";
 import { BaseResult } from "../features/bases/BaseResult";
 import { ViewSwitcher } from "../features/bases/ViewSwitcher";
 import type { QueryResult } from "../rpc/gen/api";
-import type { OpenWhere } from "../workspace/ops";
+import { type OpenWhere, whereFor } from "../workspace/ops";
 
 type QueryStatus = { type: "loading" } | { type: "ready" } | { type: "error"; message: string };
 
@@ -38,7 +38,7 @@ export function BaseView(props: { vaultId: number; path: string; onOpen: (path: 
 
   const name = path.slice(path.lastIndexOf("/") + 1).replace(/\.base$/i, "");
   const evaluated = result ? result.views.findIndex((v) => v.name === result.view.name) : -1;
-  const selected = (status.type === "loading" ? selection?.index : undefined) ?? Math.max(0, evaluated);
+  const selected = (status.type !== "ready" ? selection?.index : undefined) ?? Math.max(0, evaluated);
   return (
     <section data-testid="base-view" aria-label={name} className="mx-auto max-w-[700px] space-y-4 p-4 text-primary">
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-separator pb-2">
@@ -62,7 +62,9 @@ export function BaseView(props: { vaultId: number; path: string; onOpen: (path: 
           {status.message}
         </p>
       )}
-      {status.type === "ready" && result !== null && <BaseResult result={result} onOpen={onOpen} />}
+      {status.type === "ready" && result !== null && (
+        <BaseResult result={result} onOpen={(p, click) => onOpen(p, whereFor(click))} />
+      )}
     </section>
   );
 }

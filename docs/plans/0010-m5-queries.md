@@ -147,10 +147,13 @@ scripts `note.query`'s answer; the mock evaluates no base:
   does not run (check 8, in part).
 - `app/bases.test.tsx`: from the Files pane through the App, the default
   view's rows in order, the switcher's 3 views, cards, the notice, a
-  row's link, and a repeated view name. After opening and switching
-  through every view, the mock saw no write method, every `note.query`
-  named the file's `path` and no `source`, and the mock's bytes of the
-  `.base` file equal the fixture (check 9, in part).
+  row's link, a repeated view name, an error for the default view and
+  for a picked view, and an older answer that comes after a newer one.
+  After opening and switching through every view, every call the mock
+  saw is a read (`note.query`, and `note.search` and `note.backlinks`
+  from the side panes; no `note.read`), every `note.query` named the
+  file's `path` and no `source`, and the mock's bytes of the `.base`
+  file equal the fixture (check 9, in part).
 - Revert checks, each a local change that was not kept: with a table
   cell drawn by `dangerouslySetInnerHTML`, the HTML test and the table
   test failed; with a `note.mkdir` call in `BaseView`, the write test

@@ -92,8 +92,9 @@ dev gateway ([In a browser](#in-a-browser)).
 
 Presentational components take data and callbacks as props, hold only
 transient state (hover, an open menu, a field being typed), and import
-nothing from `data/`, `rpc/`, `workspace/` or `editor/` except types.
-Containers in `app/` connect them.
+nothing from `data/`, `rpc/`, `workspace/` or `editor/` except types
+(`features/layering.test.ts` fails on a value import or re-export from
+them). Containers in `app/` connect them.
 
 ## Data
 

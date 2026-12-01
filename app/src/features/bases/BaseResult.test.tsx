@@ -61,7 +61,7 @@ const SCRIPT = "<script>window.__pwned=1</script>";
 const HTML_NAME = "<i>Name</i>";
 const HTML_GROUP = "<em>g</em>";
 const HTML_NOTICE = "<script>alert(1)</script>";
-const HTML: QueryResult = {
+const HTML_TABLE: QueryResult = {
   ...TABLE,
   columns: [
     { key: "file.name", displayName: HTML_NAME },
@@ -72,6 +72,7 @@ const HTML: QueryResult = {
   groups: [{ value: HTML_GROUP, count: 1 }],
   total: 1,
 };
+const HTML_CARDS: QueryResult = { ...HTML_TABLE, view: GALLERY, views: [GALLERY] };
 
 function show(result: QueryResult) {
   const onOpen = vi.fn();
@@ -108,9 +109,9 @@ describe("BaseResult", () => {
     fireEvent.click(pear, { ctrlKey: true });
     fireEvent(pear, new MouseEvent("auxclick", { bubbles: true, button: 1 }));
     expect(onOpen.mock.calls).toEqual([
-      ["Projects/Pear.md", "here"],
-      ["Projects/Pear.md", "tab"],
-      ["Projects/Pear.md", "tab"],
+      ["Projects/Pear.md", { ctrlKey: false, altKey: false, button: 0 }],
+      ["Projects/Pear.md", { ctrlKey: true, altKey: false, button: 0 }],
+      ["Projects/Pear.md", { ctrlKey: false, altKey: false, button: 1 }],
     ]);
   });
 
@@ -160,12 +161,17 @@ describe("BaseResult", () => {
     expect(screen.getByText("Not shown: formula.x")).toBeTruthy();
   });
 
-  it("renders query HTML as literal text, not elements", () => {
-    const { container, rerender, onOpen } = show(HTML);
+  it.each([
+    { type: "table", result: HTML_TABLE, role: "table" },
+    { type: "cards", result: HTML_CARDS, role: "list" },
+  ])("renders $type query HTML as literal text, not elements", ({ result, role }) => {
+    const { container, rerender, onOpen } = show(result);
+    screen.getByRole(role, { name: result.view.name });
     expect(container.querySelector("img, script, b, i, em")).toBeNull();
     for (const value of [IMG, SCRIPT, '{"b":"<b>x</b>"}', HTML_NAME, HTML_GROUP]) {
       expect(container.textContent).toContain(value);
     }
+    expect(Reflect.get(window, "__pwned")).toBeUndefined();
 
     rerender(<BaseResult result={{ ...NOTICE, notice: HTML_NOTICE }} onOpen={onOpen} />);
     expect(container.querySelector("img, script, b, i, em")).toBeNull();

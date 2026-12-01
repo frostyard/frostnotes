@@ -2,7 +2,6 @@
 // values as text and makes rows open their files (docs/design/app.md#base-views).
 import { Fragment } from "react";
 import type { QueryResult, QueryRow } from "../../rpc/gen/api";
-import { type OpenWhere, whereFor } from "../../workspace/ops";
 
 /** formatValue turns a query value into plain text. */
 export function formatValue(value: unknown): string {
@@ -13,9 +12,15 @@ export function formatValue(value: unknown): string {
   return JSON.stringify(value);
 }
 
+export interface RowClick {
+  ctrlKey: boolean;
+  altKey: boolean;
+  button: number;
+}
+
 export interface BaseResultProps {
   result: QueryResult;
-  onOpen: (path: string, where: OpenWhere) => void;
+  onOpen: (path: string, click: RowClick) => void;
 }
 
 const linkKeys: ReadonlySet<string> = new Set(["file.name", "file.basename", "file.path", "file.file"]);
@@ -27,9 +32,9 @@ function RowLink(props: { row: QueryRow; text: string; onOpen: BaseResultProps["
       type="button"
       className="text-left text-accent hover:underline"
       data-path={row.path}
-      onClick={(e) => onOpen(row.path, whereFor(e))}
+      onClick={(e) => onOpen(row.path, { ctrlKey: e.ctrlKey, altKey: e.altKey, button: e.button })}
       onAuxClick={(e) => {
-        if (e.button === 1) onOpen(row.path, "tab");
+        if (e.button === 1) onOpen(row.path, { ctrlKey: e.ctrlKey, altKey: e.altKey, button: e.button });
       }}
     >
       {text || row.title}
