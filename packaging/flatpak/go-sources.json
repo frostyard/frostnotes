@@ -13,14 +13,14 @@
   },
   {
     "type": "file",
-    "url": "https://proxy.golang.org/charm.land/lipgloss/v2/@v/v2.1.0.mod",
-    "sha256": "292a8f7afbb47f0d703f7c1a58b59eba8fb2a27c06cf3edd72527e1d4e192f8b",
+    "url": "https://proxy.golang.org/charm.land/lipgloss/v2/@v/v2.1.1.mod",
+    "sha256": "f36718201fc65898974091bcf34f16c12f510412baf2d07cfa157ce452d46ebb",
     "dest": "goproxy/charm.land/lipgloss/v2/@v"
   },
   {
     "type": "file",
-    "url": "https://proxy.golang.org/charm.land/lipgloss/v2/@v/v2.1.0.zip",
-    "sha256": "b3b858c09787113ba349eb5cf5b54f49ad8ba98a66fe85b578a7cff923e67f5d",
+    "url": "https://proxy.golang.org/charm.land/lipgloss/v2/@v/v2.1.1.zip",
+    "sha256": "8c5c37f87ebc16ed10885ca1f21091a6694ae5e00fa9f479a28675df31077b89",
     "dest": "goproxy/charm.land/lipgloss/v2/@v"
   },
   {
@@ -157,14 +157,14 @@
   },
   {
     "type": "file",
-    "url": "https://proxy.golang.org/github.com/frostyard/clix/@v/v0.5.1.mod",
-    "sha256": "9a5f8a4edcba0684566813feed37e685b81891dde3fab8db55a7babaee1aef0e",
+    "url": "https://proxy.golang.org/github.com/frostyard/clix/@v/v0.5.2.mod",
+    "sha256": "c667675f908653a0855b073900ec5aa9953272a772010f97c49244101262cc2e",
     "dest": "goproxy/github.com/frostyard/clix/@v"
   },
   {
     "type": "file",
-    "url": "https://proxy.golang.org/github.com/frostyard/clix/@v/v0.5.1.zip",
-    "sha256": "5d0e9ae02287d73daafe590243beba53a8eed9c67e64222f1a8e6bff045efb86",
+    "url": "https://proxy.golang.org/github.com/frostyard/clix/@v/v0.5.2.zip",
+    "sha256": "c26da63fb822fab900452f1c3f55c7e1ee3417d69c31f948cd46fdc9cd07a02c",
     "dest": "goproxy/github.com/frostyard/clix/@v"
   },
   {
@@ -301,14 +301,14 @@
   },
   {
     "type": "file",
-    "url": "https://proxy.golang.org/github.com/modelcontextprotocol/go-sdk/@v/v1.8.0.mod",
+    "url": "https://proxy.golang.org/github.com/modelcontextprotocol/go-sdk/@v/v1.9.0.mod",
     "sha256": "8679c6a4a8447d6d2d7e3ac99e922161ba1a0eaa881d7666d503cc473cdbc8a3",
     "dest": "goproxy/github.com/modelcontextprotocol/go-sdk/@v"
   },
   {
     "type": "file",
-    "url": "https://proxy.golang.org/github.com/modelcontextprotocol/go-sdk/@v/v1.8.0.zip",
-    "sha256": "f18a0f1664a13aa3f77208243f3e7d81c95c93c5714a76ba280c044cc2da0ec9",
+    "url": "https://proxy.golang.org/github.com/modelcontextprotocol/go-sdk/@v/v1.9.0.zip",
+    "sha256": "078908b76ec07cd821784b0b58dd99710db34c81572210368e1dd94a098d070d",
     "dest": "goproxy/github.com/modelcontextprotocol/go-sdk/@v"
   },
   {
