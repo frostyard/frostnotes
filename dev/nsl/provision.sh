@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Provision the nsl `frostnotes` machine (Debian 13) with the Node, Rust (with
-# rustfmt and clippy, for frostread's app-check) and Go toolchains, Xvfb, and
-# Firefox ESR with geckodriver for the web app's evidence (make m4-evidence). The
+# Provision the nsl `frostnotes` machine (Debian 13) with the Node and Go
+# toolchains, Xvfb, and Firefox ESR with geckodriver for the web app's evidence
+# (make m4-evidence). The
 # host is atomic and cannot install -dev packages; the engine itself builds
 # and tests on the host.
 #
@@ -18,9 +18,6 @@ NODE_VERSION=24.21.0
 NODE_SHA256=fd8e59d5a511510f6a298afb548f18c7d2b1be404d8b4a27d94fbe49f56cb2d6
 GO_VERSION=1.27.4
 GO_SHA256=7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840
-RUSTUP_VERSION=1.29.1
-RUSTUP_SHA256=dda7234360b7f578ca8b0ddcb80145646fa61a67c1720a5abc7051b35c9fcb71
-RUST_TOOLCHAIN=1.99.0
 # Firefox ESR and geckodriver drive the web app inside lodge's development
 # build (docs/plans/0006-m4-notes-inside-lodge.md, Phase 5): Mozilla's
 # SHA256SUMS for Firefox; for geckodriver, which publishes none, the hash of
@@ -36,7 +33,6 @@ id "$TARGET_USER" >/dev/null
 
 STATE=/var/tmp/frostnotes
 TMP=$(mktemp -d)
-chmod 0755 "$TMP" # rustup-init runs as TARGET_USER
 trap 'rm -rf "$TMP"' EXIT
 
 fetch() { # url sha256 dest
@@ -86,36 +82,17 @@ if [[ "$(/usr/local/bin/geckodriver --version 2>/dev/null | head -1)" != "geckod
 	install -m 0755 "$TMP/geckodriver" /usr/local/bin/geckodriver
 fi
 
-# Rust lives in /opt so it never touches a home directory shared with the host.
-install -d -o "$TARGET_USER" /opt/rustup /opt/cargo
-if [[ ! -x /opt/cargo/bin/rustup ]]; then
-	fetch "https://static.rust-lang.org/rustup/archive/$RUSTUP_VERSION/x86_64-unknown-linux-gnu/rustup-init" \
-		"$RUSTUP_SHA256" "$TMP/rustup-init"
-	chmod 0755 "$TMP/rustup-init"
-	runuser -u "$TARGET_USER" -- env RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo \
-		"$TMP/rustup-init" -y --no-modify-path --profile minimal --default-toolchain "$RUST_TOOLCHAIN"
-fi
-runuser -u "$TARGET_USER" -- env RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo \
-	/opt/cargo/bin/rustup toolchain install "$RUST_TOOLCHAIN" --profile minimal
-# rustfmt and clippy, which the minimal profile leaves out: frostread's
-# `make app-check` runs `cargo fmt --check` and `cargo clippy` in this machine
-# (frostread plan 0002, step 3.2). component add is a no-op when they are there.
-runuser -u "$TARGET_USER" -- env RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo \
-	/opt/cargo/bin/rustup component add --toolchain "$RUST_TOOLCHAIN" rustfmt clippy
-
-# Build output and package stores stay machine-local: virtiofs is slow for them
+# Package stores and app state stay machine-local: virtiofs is slow for them
 # and SQLite WAL must not live on /mnt/host (docs/adr/0009-development-environment-and-gates.md).
-install -d -o "$TARGET_USER" "$STATE" "$STATE/target" "$STATE/pnpm-store" "$STATE/notesd"
+install -d -o "$TARGET_USER" "$STATE" "$STATE/pnpm-store" "$STATE/notesd"
 
 cat >/etc/profile.d/frostnotes.sh <<'EOF'
 # Written by frostnotes dev/nsl/provision.sh.
-export RUSTUP_HOME=/opt/rustup CARGO_HOME=/opt/cargo
-export PATH=/opt/cargo/bin:/opt/node/bin:/usr/local/go/bin:$PATH
-export CARGO_TARGET_DIR=/var/tmp/frostnotes/target
+export PATH=/opt/node/bin:/usr/local/go/bin:$PATH
 export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
 # Host file edits raise no inotify events inside nsl machines; watchers poll.
 export NSL=1
 EOF
 
-echo "frostnotes machine provisioned: node $NODE_VERSION, go $GO_VERSION, rust $RUST_TOOLCHAIN," \
+echo "frostnotes machine provisioned: node $NODE_VERSION, go $GO_VERSION," \
 	"firefox $FIREFOX_VERSION, geckodriver $GECKODRIVER_VERSION"
