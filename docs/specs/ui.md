@@ -30,8 +30,8 @@ tokens through the Tailwind theme (`app/src/styles/app.css`), never
 literal colors.
 
 The shared tokens come from
-[lodge's UI package](https://github.com/frostyard/lodge/blob/main/docs/specs/ui-package.md)
-(`@frostyard/lodge-ui`, [ADR-0030](../adr/0030-the-look-comes-from-lodges-ui-package.md)):
+[frostui's suite web package](https://github.com/frostyard/frostui/blob/main/docs/specs/suite-web.md)
+(`@frostyard/frostui`, [ADR-0030](../adr/0030-the-look-comes-from-lodges-ui-package.md)):
 `app.css` imports its `tokens.css` and `accents.css` after Tailwind's own
 layers. The tables below are the contract those files keep.
 
@@ -175,7 +175,7 @@ pane boundaries:
 5. Toggle right sidebar (`panel-right`, pressed while open), then the
    window controls (minimize, maximize or restore, close) on the
    desktop; a browser draws its own. The three window buttons are
-   `WindowControls` from `@frostyard/lodge-ui/react`
+   `WindowControls` from `@frostyard/frostui/react`
    ([ADR-0030](../adr/0030-the-look-comes-from-lodges-ui-package.md)); the
    toggle stays Frostnotes' (`TitleBarEnd`).
 
@@ -415,7 +415,7 @@ note: <reason>.").
 ### Prompts: quick switcher and command palette *(batch 2)*
 
 - **Where the frame lives:** the frame below, with its input, results
-  and footer, is `Prompt` from `@frostyard/lodge-ui/react` (with
+  and footer, is `Prompt` from `@frostyard/frostui/react` (with
   `highlight` and the prompt types), shared with the other apps. The
   quick switcher, the command palette and the choosers stay Frostnotes':
   their commands, data and ranking (`lib/fuzzy.ts`, `lib/switcher.ts`,

@@ -1,7 +1,7 @@
 // The Tags pane (docs/specs/ui.md, Right sidebar panes): expandable tag
 // counts with callbacks for searching a tag and choosing the sort order.
 
-import { IconButton } from "@frostyard/lodge-ui/react";
+import { IconButton } from "@frostyard/frostui/react";
 import { ArrowUpNarrowWide, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import type { TagNode } from "../../lib/tagTree";

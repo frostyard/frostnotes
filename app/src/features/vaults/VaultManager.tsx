@@ -1,7 +1,7 @@
 // The vault manager (docs/specs/ui.md#vault-manager): registered vaults,
 // folder opening and creation actions in a window or a modal frame.
 
-import { Menu, Sheet } from "@frostyard/lodge-ui/react";
+import { Menu, Sheet } from "@frostyard/frostui/react";
 import { Ellipsis, X } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 

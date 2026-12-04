@@ -1,7 +1,7 @@
 // The title bar: the strip above the window while it connects, from
 // frostmail's toolbar (ADR-0011). It carries the sidebar toggle and the
 // window's title; the tab bar takes the title's place when notes open (M3).
-import { IconButton } from "@frostyard/lodge-ui/react";
+import { IconButton } from "@frostyard/frostui/react";
 import { PanelLeft } from "lucide-react";
 
 /** TitleBarProps are the title bar's inputs. */

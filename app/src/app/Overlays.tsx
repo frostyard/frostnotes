@@ -3,7 +3,7 @@
 // switcher lists the vault's notes and the workspace's recent files; the
 // palette, the commands that apply when it opens.
 
-import { Menu } from "@frostyard/lodge-ui/react";
+import { Menu } from "@frostyard/frostui/react";
 import { useMemo } from "react";
 import { useCommands } from "../commands/registry";
 import { useAliases } from "../data/aliases";

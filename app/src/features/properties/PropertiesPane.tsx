@@ -1,7 +1,7 @@
 // The All properties pane (docs/specs/ui.md, Right sidebar panes): sorted
 // frontmatter keys with type icons, counts, and callbacks for choosing a key.
 
-import { IconButton } from "@frostyard/lodge-ui/react";
+import { IconButton } from "@frostyard/frostui/react";
 import {
   ArrowUpNarrowWide,
   Binary,

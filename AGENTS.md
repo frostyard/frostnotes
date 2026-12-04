@@ -228,8 +228,8 @@ file a step names before writing its frostnotes counterpart.
   Run `make flatpak-sources` after a bump: it rewrites
   `packaging/flatpak/go-sources.json`.
 - **App packages** (`app/package.json`): `@frostyard/lodge-client` as
-  `github:frostyard/lodge#client/v0.3.2&path:client` and `@frostyard/lodge-ui` as
-  `github:frostyard/lodge#ui/v0.7.0&path:ui`.
+  `github:frostyard/lodge#client/v0.3.2&path:client` and `@frostyard/frostui` as
+  `github:frostyard/frostui#suite/v0.8.0&path:suite/web`.
 - **Tool pins** (`mise.toml`): golangci-lint 2.15.0, svu 3.4.1, nfpm 2.48.0
   (these are not frostyard modules). No module here is bketelsen's.
 - **Who uses this repository:** lodge hosts `notesd --lodge` as its `notes` app

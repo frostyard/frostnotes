@@ -1,7 +1,7 @@
 // The Files pane (docs/specs/ui.md, Files pane): its toolbar and the
 // vault's tree, with keyboard navigation, inline renaming and drag targets.
 
-import { IconButton } from "@frostyard/lodge-ui/react";
+import { IconButton } from "@frostyard/frostui/react";
 import { ArrowUpNarrowWide, ChevronRight, ChevronsDownUp, ChevronsUpDown, FolderPlus, SquarePen } from "lucide-react";
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import type { TreeRow } from "../../lib/fileTree";

@@ -4,7 +4,7 @@
 // draws them. The commands run from the palette are kept on this device
 // (frostnotes.recentCommands), newest first.
 
-import type { MenuEntry as MenuItem } from "@frostyard/lodge-ui/react";
+import type { MenuEntry as MenuItem } from "@frostyard/frostui/react";
 import { create } from "zustand";
 import type { NoticeItem } from "../features/notice/Notices";
 import { PALETTE_RECENT } from "../lib/palette";

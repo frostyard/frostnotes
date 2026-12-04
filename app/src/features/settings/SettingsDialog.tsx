@@ -3,7 +3,7 @@
 // narrow window (docs/specs/ui.md#narrow-windows) it is full screen: the
 // list of sections, then a section over it with a back button.
 
-import { Sheet } from "@frostyard/lodge-ui/react";
+import { Sheet } from "@frostyard/frostui/react";
 import { ChevronLeft, X } from "lucide-react";
 import { useEffect, useState } from "react";
 

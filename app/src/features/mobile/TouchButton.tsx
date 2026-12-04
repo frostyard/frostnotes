@@ -1,5 +1,5 @@
 // A button of the narrow layout's chrome (docs/specs/ui.md#narrow-windows):
-// 44 × 44, a 20-pixel icon, and its name. lodge-ui's IconButton is the
+// 44 × 44, a 20-pixel icon, and its name. frostui's IconButton is the
 // toolbar's: this one is the phone's, with its own size and its press state.
 import type { LucideIcon } from "lucide-react";
 import type { MouseEvent } from "react";

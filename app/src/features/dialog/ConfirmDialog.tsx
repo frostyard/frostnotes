@@ -1,6 +1,6 @@
 // A confirmation (docs/specs/ui.md, Files pane: Delete asks first), with
 // themed actions, isolated keyboard events, and focus returned on close.
-import { Sheet } from "@frostyard/lodge-ui/react";
+import { Sheet } from "@frostyard/frostui/react";
 import { useRef } from "react";
 
 export interface ConfirmDialogProps {
@@ -16,7 +16,7 @@ export interface ConfirmDialogProps {
   onCancel: () => void;
 }
 
-/** ConfirmDialog is lodge-ui's Sheet as an alertdialog, portalled onto the document's body. */
+/** ConfirmDialog is frostui's Sheet as an alertdialog, portalled onto the document's body. */
 export function ConfirmDialog(props: ConfirmDialogProps) {
   const { title, text, confirmLabel, cancelLabel = "Cancel", danger, onConfirm, onCancel } = props;
   const confirmButton = useRef<HTMLButtonElement>(null);

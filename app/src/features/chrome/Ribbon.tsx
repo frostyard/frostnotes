@@ -1,7 +1,7 @@
 // The ribbon (docs/specs/ui.md#ribbon): a column of buttons that run
 // commands, under the title bar row's Toggle left sidebar.
 
-import { IconButton } from "@frostyard/lodge-ui/react";
+import { IconButton } from "@frostyard/frostui/react";
 import type { LucideIcon } from "lucide-react";
 
 /** RibbonItem is a ribbon button and the command it runs. */

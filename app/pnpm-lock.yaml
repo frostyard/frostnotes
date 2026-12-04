@@ -201,12 +201,12 @@ importers:
       '@fontsource-variable/inter':
         specifier: 5.3.0
         version: 5.3.0
+      '@frostyard/frostui':
+        specifier: github:frostyard/frostui#suite/v0.8.0&path:suite/web
+        version: https://codeload.github.com/frostyard/frostui/tar.gz/0cef0967ce630533b53a4b92c36d702ae3149536#path:suite/web(lucide-react@1.83.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@frostyard/lodge-client':
         specifier: github:frostyard/lodge#client/v0.3.2&path:client
         version: https://codeload.github.com/frostyard/lodge/tar.gz/9a3aa0de68705b81a2d28c49a0aba73e78be2163#path:client
-      '@frostyard/lodge-ui':
-        specifier: github:frostyard/lodge#ui/v0.7.0&path:ui
-        version: https://codeload.github.com/frostyard/lodge/tar.gz/6217d07b950f1a44517495711a56493fed766976#path:ui(lucide-react@1.83.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@lezer/common':
         specifier: 1.5.7
         version: 1.5.7
@@ -418,13 +418,9 @@ packages:
   '@fontsource-variable/inter@5.3.0':
     resolution: {integrity: sha512-OupL48va4JNofb97w6NYeF9S7W/kHNKM0Er8Dem5nqi4jeOLrVJDoE8tZEpnMJmtkvNbB1EIPPwHcdkF6b1oUA==}
 
-  '@frostyard/lodge-client@https://codeload.github.com/frostyard/lodge/tar.gz/9a3aa0de68705b81a2d28c49a0aba73e78be2163#path:client':
-    resolution: {gitHosted: true, integrity: sha512-wUS44G6ORpC4skd4Juk6lK+sckDaF/K/pB5N8a1cf1Et2wgA7/OZ2hNMsAqGO4uum4kFeFSrR6KxkFjkE4i+WA==, path: client, tarball: https://codeload.github.com/frostyard/lodge/tar.gz/9a3aa0de68705b81a2d28c49a0aba73e78be2163}
-    version: 0.3.2
-
-  '@frostyard/lodge-ui@https://codeload.github.com/frostyard/lodge/tar.gz/6217d07b950f1a44517495711a56493fed766976#path:ui':
-    resolution: {gitHosted: true, integrity: sha512-wiVSPL72X2aCW2u4by23logFOnSKn87MkF1vPSUHr9vK/VPXBClBw5JQ3iUrFc+nM50GvH6jfL1YCHhyzJkH8g==, path: ui, tarball: https://codeload.github.com/frostyard/lodge/tar.gz/6217d07b950f1a44517495711a56493fed766976}
-    version: 0.7.0
+  '@frostyard/frostui@https://codeload.github.com/frostyard/frostui/tar.gz/0cef0967ce630533b53a4b92c36d702ae3149536#path:suite/web':
+    resolution: {gitHosted: true, integrity: sha512-38QyduJcb3KF7GFmyjYgVydyMBxjHYyRSM1Fy7y21Axlc3bzYMZaANEBa91k0/KuuHMHWc1oHNK0cBUMVbq0+w==, path: suite/web, tarball: https://codeload.github.com/frostyard/frostui/tar.gz/0cef0967ce630533b53a4b92c36d702ae3149536}
+    version: 0.8.0
     peerDependencies:
       lucide-react: ^1
       react: ^19
@@ -436,6 +432,10 @@ packages:
         optional: true
       react-dom:
         optional: true
+
+  '@frostyard/lodge-client@https://codeload.github.com/frostyard/lodge/tar.gz/9a3aa0de68705b81a2d28c49a0aba73e78be2163#path:client':
+    resolution: {gitHosted: true, integrity: sha512-wUS44G6ORpC4skd4Juk6lK+sckDaF/K/pB5N8a1cf1Et2wgA7/OZ2hNMsAqGO4uum4kFeFSrR6KxkFjkE4i+WA==, path: client, tarball: https://codeload.github.com/frostyard/lodge/tar.gz/9a3aa0de68705b81a2d28c49a0aba73e78be2163}
+    version: 0.3.2
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1551,15 +1551,15 @@ snapshots:
 
   '@fontsource-variable/inter@5.3.0': {}
 
-  '@frostyard/lodge-client@https://codeload.github.com/frostyard/lodge/tar.gz/9a3aa0de68705b81a2d28c49a0aba73e78be2163#path:client': {}
-
-  '@frostyard/lodge-ui@https://codeload.github.com/frostyard/lodge/tar.gz/6217d07b950f1a44517495711a56493fed766976#path:ui(lucide-react@1.83.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@frostyard/frostui@https://codeload.github.com/frostyard/frostui/tar.gz/0cef0967ce630533b53a4b92c36d702ae3149536#path:suite/web(lucide-react@1.83.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@fontsource-variable/inter': 5.3.0
     optionalDependencies:
       lucide-react: 1.83.0(@types/react@19.3.3)(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
+
+  '@frostyard/lodge-client@https://codeload.github.com/frostyard/lodge/tar.gz/9a3aa0de68705b81a2d28c49a0aba73e78be2163#path:client': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

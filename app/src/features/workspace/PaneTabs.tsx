@@ -2,7 +2,7 @@
 // per pane in the title bar row over the sidebar, the selected one drawn
 // selected.
 
-import { iconButtonClass } from "@frostyard/lodge-ui/react";
+import { iconButtonClass } from "@frostyard/frostui/react";
 import type { ReactNode } from "react";
 
 /** PaneTab is a pane as its tab shows it. */
