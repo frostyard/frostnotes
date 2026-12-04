@@ -1,5 +1,5 @@
 /* Tailwind entry, from frostmail's (ADR-0011). The look comes from
-   @frostyard/lodge-ui (ADR-0030): its tokens, its accents and its theme
+   @frostyard/frostui (ADR-0030): its tokens, its accents and its theme
    carry the colour utilities and the shared type roles. This file keeps
    what Frostnotes owns: the preflight (its own copy, ADR-0025), the
    utilities of its own extras, its own type roles, the editor styles and
@@ -10,16 +10,16 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "./preflight.css" layer(base);
 @import "tailwindcss/utilities.css" layer(utilities);
-@import "@frostyard/lodge-ui/fonts.css";
-@import "@frostyard/lodge-ui/tokens.css";
-@import "@frostyard/lodge-ui/accents.css";
-@import "@frostyard/lodge-ui/theme.css";
+@import "@frostyard/frostui/fonts.css";
+@import "@frostyard/frostui/tokens.css";
+@import "@frostyard/frostui/accents.css";
+@import "@frostyard/frostui/theme.css";
 @import "./tokens.css";
 @import "./editor.css";
 
 /* Tailwind v4 does not scan node_modules, so the utilities the package's
    components use are found here. */
-@source "../../node_modules/@frostyard/lodge-ui/src";
+@source "../../node_modules/@frostyard/frostui/src";
 
 /* The utilities of Frostnotes' own tokens (tokens.css). */
 @theme inline {

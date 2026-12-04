@@ -6,7 +6,7 @@
 // pairings (docs/design/hub.md#hub-settings-in-the-app). A row's id says
 // where it goes: "pref:<key>", "vault:<field>", "sync:<action>" or
 // "hub:revoke:<device>".
-import { Sheet } from "@frostyard/lodge-ui/react";
+import { Sheet } from "@frostyard/frostui/react";
 import { useEffect, useState } from "react";
 
 import { ask, closeSettings, notify, openSettings, useOverlays } from "../data/overlays";

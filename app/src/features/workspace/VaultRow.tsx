@@ -3,7 +3,7 @@
 // with the current one checked, then Manage vaults…; Settings sits at the
 // right.
 
-import { IconButton, Menu } from "@frostyard/lodge-ui/react";
+import { IconButton, Menu } from "@frostyard/frostui/react";
 import { ChevronsUpDown, Settings } from "lucide-react";
 import { useState } from "react";
 

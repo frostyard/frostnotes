@@ -88,9 +88,9 @@ export function useKeyboardInset(): number {
 }
 
 /**
- * usePromptsEndAtKeyboard makes the open prompts (lodge-ui's Prompt: a
+ * usePromptsEndAtKeyboard makes the open prompts (frostui's Prompt: a
  * modal dialog led by its query field) end at the keyboard, inset high
- * above the layout viewport's bottom. lodge-ui gives a narrow prompt
+ * above the layout viewport's bottom. frostui gives a narrow prompt
  * 100dvh under a top margin of the top safe area, and iOS Safari does not
  * shrink 100dvh for the keyboard. open names
  * what is open, so that a prompt that opens is fitted too.

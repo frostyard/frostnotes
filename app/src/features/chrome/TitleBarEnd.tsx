@@ -1,7 +1,7 @@
 // The title bar row's right end (docs/specs/ui.md#title-bar-row): Toggle
 // right sidebar.
 
-import { IconButton } from "@frostyard/lodge-ui/react";
+import { IconButton } from "@frostyard/frostui/react";
 import { PanelRight } from "lucide-react";
 
 export interface TitleBarEndProps {

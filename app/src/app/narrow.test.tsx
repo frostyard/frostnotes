@@ -157,7 +157,7 @@ describe("a narrow window", () => {
     const dialog = await screen.findByRole("dialog", { name: "Quick switcher" });
     // Under its top margin, the top safe area, it ends at the keyboard.
     expect(dialog.style.maxHeight).toBe("calc(100dvh - env(safe-area-inset-top, 0px) - 344px)");
-    // The keyboard closes: the prompt takes lodge-ui's height again.
+    // The keyboard closes: the prompt takes frostui's height again.
     viewport.height = 844;
     act(() => {
       for (const fn of resized) fn();

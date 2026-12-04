@@ -3,7 +3,7 @@
 // splitters between them, and dragging tabs between groups. Groups whose
 // top edge is the workspace's draw their strips in the title bar row.
 
-import { Splitter } from "@frostyard/lodge-ui/react";
+import { Splitter } from "@frostyard/frostui/react";
 import { createContext, type DragEvent, type ReactNode, useContext, useEffect, useRef, useState } from "react";
 import { useFiles } from "../data/files";
 import { usePrefs } from "../data/prefs";

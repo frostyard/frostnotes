@@ -3,7 +3,7 @@
 // commands do: open, create, rename and move through notesd, with links
 // updated as the vault's setting says (asking when it is off).
 
-import type { MenuEntry as MenuItem } from "@frostyard/lodge-ui/react";
+import type { MenuEntry as MenuItem } from "@frostyard/frostui/react";
 import { useMemo } from "react";
 import { refreshFolders, useFiles } from "../../data/files";
 import { ask, notify, openMenu, openMove } from "../../data/overlays";

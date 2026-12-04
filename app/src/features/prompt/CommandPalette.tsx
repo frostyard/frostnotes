@@ -1,7 +1,7 @@
 // The command palette (docs/specs/ui.md, Prompts): Ctrl+P's prompt over
 // the commands that apply now, with fuzzy highlights and shortcut caps.
 
-import { highlight, Prompt } from "@frostyard/lodge-ui/react";
+import { highlight, Prompt } from "@frostyard/frostui/react";
 import { useMemo, useState } from "react";
 import { type PaletteCommand, paletteResults } from "../../lib/palette";
 

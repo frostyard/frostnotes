@@ -3,7 +3,7 @@
 // the title bar row, and the status bar under them. It holds the window's
 // command registry and its one key listener.
 
-import { IconButton, Splitter } from "@frostyard/lodge-ui/react";
+import { IconButton, Splitter } from "@frostyard/frostui/react";
 import { CalendarDays, FileSearch, Files, type LucideIcon, PanelLeft, Terminal } from "lucide-react";
 import { type ReactNode, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { installKeyListener } from "../commands/keys";

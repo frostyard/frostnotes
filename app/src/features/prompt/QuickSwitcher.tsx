@@ -1,7 +1,7 @@
 // The quick switcher (docs/specs/ui.md, Prompts): Ctrl+O's prompt over
 // the vault's notes, with highlighted names and aliases and open/create actions.
 
-import { highlight, Prompt, type PromptMods } from "@frostyard/lodge-ui/react";
+import { highlight, Prompt, type PromptMods } from "@frostyard/frostui/react";
 import { Forward } from "lucide-react";
 import { useMemo, useState } from "react";
 import { type SwitcherNote, type SwitcherResult, stripMd, switcherResults } from "../../lib/switcher";

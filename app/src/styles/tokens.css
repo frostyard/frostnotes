@@ -1,5 +1,5 @@
 /* Frostnotes' own tokens (docs/specs/ui.md, Tokens). The shared colour
-   tokens and the accents come from @frostyard/lodge-ui (ADR-0030); this
+   tokens and the accents come from @frostyard/frostui (ADR-0030); this
    file keeps only what that package does not carry. */
 :root {
   --bg-tag: rgb(0 122 255 / 0.1);

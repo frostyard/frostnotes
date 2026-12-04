@@ -1,7 +1,7 @@
 // The folder chooser (docs/specs/ui.md, Files pane: Move file to…): a
 // searchable prompt over the vault's folders, including its root.
 
-import { highlight, Prompt } from "@frostyard/lodge-ui/react";
+import { highlight, Prompt } from "@frostyard/frostui/react";
 import { useMemo, useState } from "react";
 import { type FolderResult, folderResults, folderText } from "../../lib/folders";
 

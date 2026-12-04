@@ -3,7 +3,7 @@
 // does. Each opens through the overlays store at a point; app/Overlays.tsx
 // draws it.
 
-import type { MenuEntry as MenuItem } from "@frostyard/lodge-ui/react";
+import type { MenuEntry as MenuItem } from "@frostyard/frostui/react";
 import { openMenu, openMove } from "../data/overlays";
 import { setRenaming } from "../data/panes";
 import { usePrefs } from "../data/prefs";

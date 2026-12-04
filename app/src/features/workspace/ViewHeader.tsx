@@ -3,7 +3,7 @@
 // The container decides what each does; More options asks for a menu at
 // the button.
 
-import { IconButton } from "@frostyard/lodge-ui/react";
+import { IconButton } from "@frostyard/frostui/react";
 import { ArrowLeft, ArrowRight, BookOpen, Ellipsis, Pencil } from "lucide-react";
 import { Fragment } from "react";
 
