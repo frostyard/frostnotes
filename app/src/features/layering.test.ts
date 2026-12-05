@@ -19,13 +19,22 @@ function restrictedSpecifier(dir: string, specifier: string): string | null {
   return restricted.test(target) ? specifier : null;
 }
 
-// staticString returns the value of a string-literal expression, or null for
-// anything computed at runtime: the guard detects static paths only.
+// staticString returns the value of a string-literal expression, or of a
+// template literal without substitutions (the parser's cooked value), or
+// null for anything computed at runtime: the guard detects static paths only.
 function staticString(expr: unknown): string | null {
   if (typeof expr !== "object" || expr === null) return null;
   const node = expr as AstNode;
-  if (node.type !== "Literal" && node.type !== "StringLiteral") return null;
-  return typeof node.value === "string" ? node.value : null;
+  if (node.type === "Literal" || node.type === "StringLiteral") {
+    return typeof node.value === "string" ? node.value : null;
+  }
+  if (node.type === "TemplateLiteral" && Array.isArray(node.expressions) && node.expressions.length === 0) {
+    const quasis = Array.isArray(node.quasis) ? node.quasis : [];
+    const value = quasis.length === 1 ? (quasis[0] as AstNode | undefined)?.value : undefined;
+    const cooked = (value as AstNode | undefined)?.cooked;
+    return typeof cooked === "string" ? cooked : null;
+  }
+  return null;
 }
 
 function visitNodes(node: unknown, visit: (n: AstNode) => void): void {
@@ -131,11 +140,28 @@ it("rejects a nested dynamic import of a restricted layer", () => {
   ]);
 });
 
+it("rejects a dynamic import whose source is a template literal without substitutions", () => {
+  const source = [
+    `export function openNote(id: string) {`,
+    `  return run(async () => {`,
+    `    const ops = await import(\`../../workspace/ops\`);`,
+    `    return ops.open(id);`,
+    `  });`,
+    `}`,
+  ].join("\n");
+  const { errors, violations } = analyze("./demo/Deep.tsx", source);
+  expect(errors).toEqual([]);
+  expect(violations).toEqual([
+    `src/features/demo/Deep.tsx:3: dynamic import of ../../workspace/ops; feature code may not use the runtime values of data, rpc, workspace or editor`,
+  ]);
+});
+
 it("accepts dynamic imports of neighboring paths and of computed specifiers", () => {
   const accepted = [
     [`export function loadPane() {`, `  return import("../panes/common").then((m) => m.paneRow);`, `}`].join("\n"),
     [`export function loadSwitcher() {`, `  return import("../../lib/switcher");`, `}`].join("\n"),
     [`const path = "../../workspace/ops";`, `export const load = () => import(path);`].join("\n"),
+    `export const load = (name: string) => import(\`../../workspace/\${name}\`);`,
   ];
   for (const source of accepted) {
     const { errors, violations } = analyze("./demo/Neighbor.tsx", source);
