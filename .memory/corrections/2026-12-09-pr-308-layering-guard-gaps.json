@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-09",
+  "scope": "app/src/features",
+  "correction": "The feature layering guard reads every static path a feature file can reach: a dynamic import with a string literal, a template literal without substitutions, or parentheses around any of them, and an import.meta.glob whose static pattern reaches a restricted layer; its directory check resolves from the test module, not from the process working directory.",
+  "evidence": "frostnotes#317: follow-up to the review of be8dd5b777a488e66c9a2757500980083aaa9532 (PR #308), which left a dynamic import into editor/, an eager import.meta.glob with a static pattern, a parenthesized import source and a working-directory-relative directory comparison unpinned.",
+  "promoted_to": "app/src/features/layering.test.ts"
+}
