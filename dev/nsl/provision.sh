@@ -16,8 +16,8 @@ set -euo pipefail
 
 NODE_VERSION=24.21.0
 NODE_SHA256=fd8e59d5a511510f6a298afb548f18c7d2b1be404d8b4a27d94fbe49f56cb2d6
-GO_VERSION=1.27.4
-GO_SHA256=7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840
+GO_VERSION=1.27.5
+GO_SHA256=174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
 # Firefox ESR and geckodriver drive the web app inside lodge's development
 # build (docs/plans/0006-m4-notes-inside-lodge.md, Phase 5): Mozilla's
 # SHA256SUMS for Firefox; for geckodriver, which publishes none, the hash of
