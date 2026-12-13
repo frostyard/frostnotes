@@ -150,8 +150,8 @@ scripts `note.query`'s answer; the mock evaluates no base:
   row's link, a repeated view name, an error for the default view and
   for a picked view, and an older answer that comes after a newer one.
   After opening and switching through every view, every call the mock
-  saw is a read (`note.query`, and `note.search` and `note.backlinks`;
-  no `note.read`), every `note.query` named the
+  saw is one of the three reads `note.query`, `note.search` and
+  `note.backlinks` — never `note.read`; every `note.query` named the
   file's `path` and no `source`, and the mock's bytes of the `.base`
   file equal the fixture (check 9, in part).
 - Revert checks, each a local change that was not kept: with a table
