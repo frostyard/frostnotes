@@ -9,7 +9,7 @@ lockfile = true
 
 [tools]
 # make lint, and so make verify, check and ci; the Makefile checks this release.
-golangci-lint = "2.15.0"
+golangci-lint = "2.16.0"
 # make bump tags releases with it; the Makefile checks this release.
 svu = "3.4.1"
 # make deb (and so the release workflow and the CI job snapshot .deb) packages with it.
