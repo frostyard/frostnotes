@@ -205,8 +205,8 @@ importers:
         specifier: github:frostyard/frostui#suite/v0.8.0&path:suite/web
         version: https://codeload.github.com/frostyard/frostui/tar.gz/0cef0967ce630533b53a4b92c36d702ae3149536#path:suite/web(lucide-react@1.83.0(@types/react@19.3.3)(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@frostyard/lodge-client':
-        specifier: github:frostyard/lodge#client/v0.3.2&path:client
-        version: https://codeload.github.com/frostyard/lodge/tar.gz/9a3aa0de68705b81a2d28c49a0aba73e78be2163#path:client
+        specifier: github:frostyard/lodge#client/v0.4.0&path:client
+        version: https://codeload.github.com/frostyard/lodge/tar.gz/4a5449fdff5f7af05fc89f57d7ccbd85b06b1692#path:client
       '@lezer/common':
         specifier: 1.5.7
         version: 1.5.7
@@ -433,9 +433,9 @@ packages:
       react-dom:
         optional: true
 
-  '@frostyard/lodge-client@https://codeload.github.com/frostyard/lodge/tar.gz/9a3aa0de68705b81a2d28c49a0aba73e78be2163#path:client':
-    resolution: {gitHosted: true, integrity: sha512-wUS44G6ORpC4skd4Juk6lK+sckDaF/K/pB5N8a1cf1Et2wgA7/OZ2hNMsAqGO4uum4kFeFSrR6KxkFjkE4i+WA==, path: client, tarball: https://codeload.github.com/frostyard/lodge/tar.gz/9a3aa0de68705b81a2d28c49a0aba73e78be2163}
-    version: 0.3.2
+  '@frostyard/lodge-client@https://codeload.github.com/frostyard/lodge/tar.gz/4a5449fdff5f7af05fc89f57d7ccbd85b06b1692#path:client':
+    resolution: {gitHosted: true, integrity: sha512-waLertU6HtIasO+eRpPjR+3ZVdVYtY60lg7ThjkIJz7mQ9V4UMcT/sF70O08PxMEGBBlGgMKOgXa7KKHp6tMAg==, path: client, tarball: https://codeload.github.com/frostyard/lodge/tar.gz/4a5449fdff5f7af05fc89f57d7ccbd85b06b1692}
+    version: 0.4.0
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1559,7 +1559,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@frostyard/lodge-client@https://codeload.github.com/frostyard/lodge/tar.gz/9a3aa0de68705b81a2d28c49a0aba73e78be2163#path:client': {}
+  '@frostyard/lodge-client@https://codeload.github.com/frostyard/lodge/tar.gz/4a5449fdff5f7af05fc89f57d7ccbd85b06b1692#path:client': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:
