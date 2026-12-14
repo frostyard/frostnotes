@@ -146,7 +146,7 @@ jobs:
     permissions:
       contents: read
     env:
-      NODE_VERSION: "24.21.0"
+      NODE_VERSION: "24.24.0"
       COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -168,7 +168,7 @@ jobs:
     permissions:
       contents: read
     env:
-      NODE_VERSION: "24.21.0"
+      NODE_VERSION: "24.24.0"
       COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
