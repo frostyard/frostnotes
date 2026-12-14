@@ -1,6 +1,6 @@
 // The line-level contract between the generated Client (gen/api.ts) and a
 // connection to notesd: the rpc subpath of @frostyard/lodge-client
-// (client/v0.3.2), whose JsonRpcSession multiplexes JSON-RPC in the
+// (client/v0.4.0), whose JsonRpcSession multiplexes JSON-RPC in the
 // browser (docs/specs/rpc-protocol.md). The gateway and lodge transports
 // implement it. The session hands events over in the kit's
 // envelope; the app types what they carry (gen/api.ts), and asTransport is
