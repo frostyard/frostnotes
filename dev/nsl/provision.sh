@@ -14,8 +14,8 @@
 # checksum-verified (frostyard/core ADR-0023); bump a pin and its checksum together.
 set -euo pipefail
 
-NODE_VERSION=24.21.0
-NODE_SHA256=fd8e59d5a511510f6a298afb548f18c7d2b1be404d8b4a27d94fbe49f56cb2d6
+NODE_VERSION=24.24.0
+NODE_SHA256=e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17
 GO_VERSION=1.27.5
 GO_SHA256=174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
 # Firefox ESR and geckodriver drive the web app inside lodge's development

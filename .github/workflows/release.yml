@@ -24,7 +24,7 @@ jobs:
     permissions:
       contents: read
     env:
-      NODE_VERSION: "24.21.0"
+      NODE_VERSION: "24.24.0"
       COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
     steps:
       - name: The tag is vMAJOR.MINOR.PATCH
