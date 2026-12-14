@@ -11,6 +11,8 @@ overrides:
   "@lezer/common": 1.5.7
   "@lezer/css": 1.3.8
   "@lezer/lr": 1.4.10
+  # ws: security floor for GHSA-rx28-c24h-x234 and GHSA-w7p6-25gg-jppr (fixed in 8.23.2).
+  ws: ">=8.23.2 <9"
 # CodeMirror's height map walked the whole of itself, a node per line the
 # view ever measured, on every measure; the patch walks only what is
 # outdated (docs/adr/0025-patch-what-costs-the-editor-its-frames.md). Drop it

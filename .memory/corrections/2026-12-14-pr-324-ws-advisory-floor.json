@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-14",
+  "scope": "app/pnpm-workspace.yaml",
+  "correction": "A security update takes a version that fixes every published advisory, including ones only on the upstream project's advisory page; a preference for older releases does not override that.",
+  "evidence": "frostnotes#323 / PR #324: review blocked ws 8.23.1 because GHSA-rx28-c24h-x234 and GHSA-w7p6-25gg-jppr, published 2026-12-09, cover ws >=8.0.0 <8.23.2; pnpm audit did not list them.",
+  "promoted_to": "app/pnpm-workspace.yaml"
+}
