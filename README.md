@@ -115,5 +115,5 @@ starts at [docs/design/overview.md](docs/design/overview.md).
 
 - [AGENTS.md](AGENTS.md): the rules for agents and contributors.
 - [docs/README.md](docs/README.md): the decisions, designs, specs and plans.
-- [SECURITY.md](SECURITY.md): report a vulnerability privately.
+- [SECURITY.md](SECURITY.md): security policy.
 - [LICENSE](LICENSE): MIT.
