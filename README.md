@@ -14,9 +14,12 @@ indexes the folder, syncs it through a hub you host, and serves the notes
 to a web app and to agents. On a desktop it has no window: the Flatpak
 runs notesd in the background, and you set it up with `notesctl`.
 
-**Status:** pre-release. The [roadmap](docs/plans/0002-roadmap.md) says what works and what comes next.
+**Status:** deprecated. Frostnotes was retired on December 28, 2026.
+Nobody maintains it, and there will be no fixes, including security fixes.
+This repository will be archived and remain readable. See
+[Retired software](https://frostyard.org/retired/).
 
-**Documentation:** [frostyard.org/docs/apps/frostnotes](https://frostyard.org/docs/apps/frostnotes/)
+**Documentation:** [Frostnotes documentation](docs/README.md)
 
 ![A terminal that registers ~/Notes as a vault, joins a hub's vault, and shows notesd's status with notesctl](docs/images/notesctl-setup.png)
 
@@ -48,56 +51,33 @@ runs notesd in the background, and you set it up with `notesctl`.
 - **Obsidian vaults open as they are:** wikilinks, embeds, tags, callouts
   and properties. [Markdown dialect](docs/specs/markdown.md)
 
-## Install
+## Install availability
 
-Frostnotes is on the [Frostyard Flatpak remote](https://github.com/frostyard/flatpak-index),
-with notesd and `notesctl` inside. Add the remote and Flathub (for the
-runtime) once, for your user, then install Frostnotes and update it with
-`flatpak update`:
-
-```sh
-flatpak remote-add --user --if-not-exists frostyard https://frostyard.github.io/flatpak-index/frostyard.flatpakrepo
-flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user frostyard org.frostyard.Frostnotes
-```
-
-Then start notesd, which also asks the desktop to start it at each login,
-and set up a vault from a terminal:
-
-```sh
-flatpak run org.frostyard.Frostnotes      # start notesd, and show its status
-alias notesctl='flatpak run --command=notesctl org.frostyard.Frostnotes'
-notesctl vault add ~/Notes                # the folder your editor opens
-notesctl hub join URL Notes               # pair with the hub and sync its vault "Notes"
-notesctl status                           # notesd, the vaults and their sync
-```
-
-`hub join` prints a code to approve on the hub (`notesctl hub approve
-CODE` there). `notesctl status` also says why
-notesd is not running, from the end of its log. `notesctl background off`
-stops the desktop from starting notesd at login, and `notesctl background
-on` turns that back on. An install from a release with a window keeps its
-vaults, its pairing and its background setting when it updates.
-
-Other ways: each [release](https://github.com/frostyard/frostnotes/releases)
-has `frostyard-notesd`'s .deb, which runs notesd and notesctl as lodge's
-notes app ([notesd as a lodge app](docs/specs/lodge-app.md)), and
-[docs/development.md](docs/development.md) builds everything from source.
+The Frostyard Flatpak remote no longer offers new installs or updates for
+Frostnotes. An installed copy stays installed; delisting does not remove your
+notes. The published [Flatpak images](https://github.com/frostyard/frostnotes/pkgs/container/frostnotes)
+and [.deb releases](https://github.com/frostyard/frostnotes/releases) are not
+being removed. Snosi no longer offers or updates the `notesd` add-on.
 
 ## Remove
 
+Before removing Frostnotes, verify and back up your vault folders, including
+attachments, outside the app's data directory. If your only copy is on a Lodge
+host, copy it off the host first. Your notes are plain Markdown files: open your
+vault in Obsidian or open the files in any text editor. This does not restore sync.
+
+For a user Flatpak, disable starting notesd at login, stop it, then uninstall
+without `--delete-data`:
+
 ```sh
+flatpak run --command=notesctl org.frostyard.Frostnotes background off
+flatpak run --command=notesctl org.frostyard.Frostnotes shutdown
 flatpak uninstall --user org.frostyard.Frostnotes
 ```
 
-Your vaults stay: they are your folders. notesd's index, versions and
-sync state stay in `~/.var/app/org.frostyard.Frostnotes/` unless you add
-`--delete-data`. A device's sync token stays in the Secret Service, in an
-item labeled `Frostnotes: …`. Without a Secret Service, the Flatpak keeps
-no token and cannot pair, unless you run `flatpak override --user
---env=FROSTNOTES_SECRETS=file org.frostyard.Frostnotes`; the token is then
-in a 0600 file in that data directory
-([ADR-0045](docs/adr/0045-the-flatpak-keeps-no-device-token-in-a-plain-file.md)).
+Uninstalling this way leaves your vault folders and app data, including local
+version history, in place. For a server install, back up the vaults and `/var/lib/frostnotes` before
+removing `frostyard-notesd` or the [Snosi add-on](https://github.com/frostyard/snosi/blob/main/docs/design/sysexts.md#retired-server-add-ons).
 
 ## Problem records
 
