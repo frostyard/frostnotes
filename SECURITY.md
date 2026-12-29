@@ -8,10 +8,9 @@ note (notes never run script), the lodge socket, or the folder scopes of
 
 ## Supported versions
 
-Frostnotes is pre-release. Fixes go to `main` and ship in the next release.
-Only the latest release (the Flatpak `org.frostyard.Frostnotes` and the
-`frostyard-notesd` package) gets fixes; there are no backports to older
-releases.
+Frostnotes was retired on December 28, 2026. No version or branch is
+supported, including `main`. There will be no fixes, including security
+fixes. See [Retired software](https://frostyard.org/retired/).
 
 ## Reporting a vulnerability
 
